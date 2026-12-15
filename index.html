@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вектор Поставок — закупки в России с доставкой в Кыргызстан</title>
-<meta name="claude:search" content="One-page bilingual business card website for a procurement company that buys goods from Russian manufacturers and delivers them to Kyrgyzstan. Visitors read about product categories, services, the purchase route and advantages, switch between Russian and Kyrgyz, and leave a purchase request. Poster-like white, black and road-sign yellow design with a supply-route line motif.">
+<meta name="claude:search" content="One-page bilingual business card website for a procurement company that buys goods from Russian manufacturers and delivers them to Kyrgyzstan. Visitors read about product categories, services, the purchase route and advantages, switch between Russian and Kyrgyz, and leave a purchase request. Poster-like white, black and road-sign yellow design with a supply-route line motif and a day/night toggle.">
 <meta name="description" content="Закупаем товары у российских производителей и поставляем в Кыргызстан. Поиск производителей, согласование цен, закупка, документы и доставка.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%23FFC800'/%3E%3Cpath d='M10 31 L22 13 L34 31' fill='none' stroke='%23111111' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +194,52 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);border-radius:0}
  .foot{margin-top:40px;padding-bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* theme toggle */
+.theme{display:grid;place-items:center;width:40px;height:40px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;padding:0}
+.theme svg{width:20px;height:20px}
+.theme .sun{display:none}
+html[data-theme=dark] .theme .sun{display:block}
+html[data-theme=dark] .theme .moon{display:none}
+.burger{color:inherit}
+/* night theme */
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark] body{background:#0E0E0E;color:#F2F2F2}
+html[data-theme=dark] header{background:#0E0E0E;border-bottom-color:#F2F2F2}
+html[data-theme=dark] .lang{border-color:#F2F2F2}
+html[data-theme=dark] .lang button{color:#F2F2F2}
+html[data-theme=dark] .lang button.on{background:#F2F2F2;color:#111}
+html[data-theme=dark] nav{background:#0E0E0E;border-bottom-color:#F2F2F2}
+html[data-theme=dark] nav a{border-top-color:#333}
+html[data-theme=dark] .lead,html[data-theme=dark] .row p,html[data-theme=dark] .steps p{color:#A8A8A8}
+html[data-theme=dark] .btn.dark{background:var(--y);border-color:var(--y);color:#111}
+html[data-theme=dark] .btn.dark:hover{background:#FFD633}
+html[data-theme=dark] .btn.dark .arr path{stroke:#111}
+html[data-theme=dark] .btn.line{border-color:#F2F2F2;color:#F2F2F2}
+html[data-theme=dark] .btn.line:hover{background:#F2F2F2;color:#111}
+html[data-theme=dark] .route,html[data-theme=dark] .route-m,html[data-theme=dark] .ink{background:#1A1A1A}
+html[data-theme=dark] .stop .dot{border-color:#1A1A1A}
+html[data-theme=dark] .stop .sq{background:#1A1A1A}
+html[data-theme=dark] .list{border-top-color:#F2F2F2}
+html[data-theme=dark] .row{border-bottom-color:#333}
+html[data-theme=dark] .num{background:#2A2A2A}
+html[data-theme=dark] .gray{background:#161616}
+html[data-theme=dark] .big{background:#262626}
+html[data-theme=dark] .why>div{border-bottom-color:#333}
+html[data-theme=dark] .why p{color:#BDBDBD}
+html[data-theme=dark] .yel,html[data-theme=dark] .yel .lead,html[data-theme=dark] .row.hl,html[data-theme=dark] .row.hl p{color:#111}
+html[data-theme=dark] .form{background:#0E0E0E;color:#F2F2F2}
+html[data-theme=dark] .form input,html[data-theme=dark] .form textarea{border-bottom-color:#F2F2F2;color:#F2F2F2}
+html[data-theme=dark] .form ::placeholder{color:#A8A8A8}
+html[data-theme=dark] .who label span{border-color:#F2F2F2}
+html[data-theme=dark] .who input:checked+span{background:#F2F2F2;color:#111}
+html[data-theme=dark] .agree{color:#BDBDBD}
+html[data-theme=dark] .agree input{accent-color:var(--y)}
+html[data-theme=dark] .form .ok{color:#111}
+html[data-theme=dark] .form :focus-visible{outline-color:var(--y)}
+@media (max-width:900px){.theme{width:34px;height:34px}.theme svg{width:17px;height:17px}}
 </style>
+<script>try{var t=localStorage.getItem("theme");if(!t&&!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -203,8 +248,9 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);border-radius:0}
   <nav id="nav"><a href="#goods" data-t="nav1"></a><a href="#services" data-t="nav2"></a><a href="#process" data-t="nav3"></a><a href="#contacts" data-t="nav5"></a></nav>
   <div class="right">
    <div class="lang" role="group" aria-label="Язык / Тил"><button data-l="ru">RU</button><button data-l="ky">KG</button></div>
+   <button class="theme" id="theme" aria-label="День / ночь"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2"/></svg></button>
    <a class="tel js-tel"></a>
-   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="20" viewBox="0 0 26 20"><path d="M0 2H26M0 10H26M0 18H26" stroke="#111" stroke-width="3"/></svg></button>
+   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="20" viewBox="0 0 26 20"><path d="M0 2H26M0 10H26M0 18H26" stroke="currentColor" stroke-width="3"/></svg></button>
   </div>
  </div>
 </header>
@@ -396,6 +442,10 @@ document.querySelectorAll(".js-form").forEach(f => f.addEventListener("submit", 
   btn.disabled = false;
 }));
 
+const tb = $("#theme");
+const setTheme = t => { document.documentElement.dataset.theme = t; tb.setAttribute("aria-pressed", t === "dark"); try { localStorage.setItem("theme", t); } catch(e) {} };
+tb.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+tb.setAttribute("aria-pressed", document.documentElement.dataset.theme === "dark");
 let start = "ru";
 try { start = localStorage.getItem("lang") || "ru"; } catch(e) {}
 setLang(T[start] ? start : "ru");
