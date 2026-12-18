@@ -7,3 +7,11 @@
 - Тексты на двух языках: объект `T` (ключи `ru` и `ky`) там же.
 - Заявки отправляются на почту через [FormSubmit](https://formsubmit.co). Первая заявка придёт со ссылкой активации.
 - Публикация: GitHub Pages из ветки `main`, папка `/`.
+
+## Для поисковиков и ИИ-ассистентов
+
+- Русская версия: `/`, кыргызская: `/ky/` (связаны через `hreflang`). Кнопки RU/KG меняют и язык, и адрес.
+- Тексты уже вписаны в HTML, чтобы ChatGPT, Claude, Perplexity и Google видели их без JavaScript.
+  **После правки текстов в объекте `T` запустите** `node tools/prerender.js` (нужен Playwright): он обновит `index.html` и `ky/index.html`.
+- Данные о компании для ИИ: блок Schema.org (JSON-LD) в `<head>`, FAQ-разметка (собирается из `T.faq`), файл `llms.txt`.
+- `robots.txt` и `sitemap.xml` лежат в корне репозитория. Пока сайт открыт по адресу `ghost-engcol.github.io/vector-postavok/`, `robots.txt` не действует (его читают только в корне домена), но и не нужен: без него сайт открыт для всех. Заработает при подключении своего домена; тогда замените адрес в `sitemap.xml`, `llms.txt`, `robots.txt` и `BASE` в `tools/prerender.js`.
